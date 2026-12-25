@@ -70,7 +70,7 @@
             visibility: visible;
         }
 
-        /* Clean Dark Pill Subtitle Backdrop (Scenes 1–4, NO quotes) */
+        /* Desktop/Laptop (> 768px): Subtitle pill overlaid at bottom edge of 16:9 stage */
         .subtitle-wrap {
             position: absolute;
             bottom: 4.5%;
@@ -83,6 +83,105 @@
             opacity: 0;
             transition: opacity 0.9s ease 0.35s, transform 0.9s ease 0.35s;
             pointer-events: none;
+        }
+        .scene.active .subtitle-wrap {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .subtitle-pill {
+            display: inline-block;
+            max-width: 860px;
+            text-align: center;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 500;
+            color: #fffaf3;
+            background: rgba(34, 24, 24, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 236, 214, 0.2);
+            border-radius: 9999px;
+            padding: 0.45rem 1.35rem;
+            line-height: 1.32;
+            letter-spacing: 0.015em;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+        }
+        .subtitle-pill-strong {
+            background: rgba(40, 30, 28, 0.9);
+            border-color: rgba(255, 236, 214, 0.26);
+        }
+
+        /* Desktop/Laptop (> 768px): Scene 5 Centered Parchment Message Card above white bear */
+        .note-overlay {
+            position: absolute;
+            top: 5.5%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            width: 86%;
+            max-width: 680px;
+            z-index: 24;
+            opacity: 0;
+            transition: opacity 1s ease 0.4s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+            pointer-events: none;
+        }
+        .scene.active .note-overlay {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .parchment-card {
+            background: rgba(251, 243, 229, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(188, 148, 106, 0.45);
+            border-radius: 1.15rem;
+            padding: clamp(0.9rem, 2.2vw, 1.65rem) clamp(1.1rem, 3.2vw, 2.3rem);
+            text-align: center;
+            color: #3f2d22;
+            box-shadow:
+                0 20px 50px rgba(38, 22, 12, 0.24),
+                inset 0 0 24px rgba(214, 178, 134, 0.2);
+            overflow-wrap: break-word;
+        }
+
+        /* Mobile Companion Panel (hidden on desktop, displays below 16:9 stage on <= 768px) */
+        .mobile-caption-panel {
+            display: none;
+            width: 100%;
+            max-width: 1120px;
+            margin-top: 0.9rem;
+        }
+        .mobile-caption-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 500;
+            color: #fffaf3;
+            background: rgba(34, 24, 24, 0.88);
+            border: 1px solid rgba(255, 236, 214, 0.18);
+            border-radius: 1rem;
+            padding: 0.95rem 1.2rem;
+            text-align: center;
+            font-size: 1.18rem;
+            line-height: 1.45;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            transition: opacity 0.45s ease;
+        }
+
+        /* Critical Mobile Responsiveness (<= 768px): ZERO text overlapping any SVG or bear */
+        @media (max-width: 768px) {
+            .cinema-stage .subtitle-wrap,
+            .cinema-stage .note-overlay {
+                display: none !important;
+            }
+            .mobile-caption-panel {
+                display: block;
+            }
+            .parchment-card {
+                padding: 1.15rem 1.25rem;
+                border-radius: 1rem;
+            }
+            .cinema-stage {
+                border-radius: 1rem;
+            }
         }
         .scene.active .subtitle-wrap {
             opacity: 1;
@@ -250,7 +349,7 @@
 
         <!-- ==================== SCENE 1: DECEMBER 25TH AFTERNOON (BROWN BEAR IN BED) ==================== -->
         <section class="scene active" data-scene="1" aria-label="Scene 1">
-            <svg class="w-full h-full block" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg class="w-full h-full block" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
                 <defs>
                     <linearGradient id="s1-wall" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stop-color="#3c2f2d"/>
@@ -373,7 +472,7 @@
 
         <!-- ==================== SCENE 2: THINKING OF YOU ACROSS THE MILES (WHITE BEAR) ==================== -->
         <section class="scene" data-scene="2" aria-label="Scene 2">
-            <svg class="w-full h-full block" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg class="w-full h-full block" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
                 <defs>
                     <linearGradient id="s2-wall" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stop-color="#3c2d28"/>
@@ -468,7 +567,7 @@
 
         <!-- ==================== SCENE 3: SENDING WARMTH (BEARS CENTERED INSIDE WINDOWS) ==================== -->
         <section class="scene" data-scene="3" aria-label="Scene 3">
-            <svg class="w-full h-full block" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg class="w-full h-full block" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
                 <defs>
                     <linearGradient id="s3-sky" x1="0" y1="0" x2="1" y2="1">
                         <stop offset="0%" stop-color="#9cbcd6"/>
@@ -563,7 +662,7 @@
 
         <!-- ==================== SCENE 4: CLOSE IN HEART (BOTH BEARS SIDE BY SIDE) ==================== -->
         <section class="scene" data-scene="4" aria-label="Scene 4">
-            <svg class="w-full h-full block" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg class="w-full h-full block" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
                 <defs>
                     <linearGradient id="s4-wall" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stop-color="#4e3730"/>
@@ -661,7 +760,7 @@
 
         <!-- ==================== SCENE 5: GOLDEN GLOW, WHITE BEAR & FINAL NOTE ==================== -->
         <section class="scene" data-scene="5" aria-label="Scene 5">
-            <svg class="w-full h-full block" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg class="w-full h-full block" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
                 <defs>
                     <linearGradient id="s5-sky" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stop-color="#c99686"/>
@@ -743,7 +842,7 @@
                         My love,
                     </h2>
                     <p class="font-serif text-xs sm:text-base md:text-[19px] text-[#432d21] leading-relaxed">
-                        I hate that you're feeling unwell today, but remember I'm always right here beside you in heart. Take all the time you need to rest, stay warm, and let me love you from afar. You mean the world to me.
+                        I hate that you're feeling unwell today of all days, but remember I'm always right here beside you in heart. Take all the time you need to rest, stay warm, and let me love you from afar. You mean the world to me.
                     </p>
                     <p class="font-serif italic text-sm sm:text-lg text-[#6a442e] pt-1">
                         — Always yours, Jailaaa
@@ -754,6 +853,24 @@
 
         <div class="vignette"></div>
     </main>
+
+    <!-- Mobile-Only Caption & Final Note Container (Stacks cleanly BELOW stage so ZERO overlap on phones) -->
+    <div id="mobile-caption-panel" class="mobile-caption-panel" aria-live="polite">
+        <p id="mobile-subtitle" class="mobile-caption-text">
+            Even on a quiet Christmas afternoon when you're not feeling your best...
+        </p>
+        <div id="mobile-note-card" class="parchment-card space-y-2.5 hidden">
+            <h2 class="font-serif italic font-semibold text-xl text-[#4c3020]">
+                My love,
+            </h2>
+            <p class="font-serif text-base text-[#432d21] leading-relaxed">
+                I hate that you're feeling unwell today of all days, but remember I'm always right here beside you in heart. Take all the time you need to rest, stay warm, and let me love you from afar. You mean the world to me.
+            </p>
+            <p class="font-serif italic text-base text-[#6a442e] pt-1">
+                — Always yours, Jailaaa
+            </p>
+        </div>
+    </div>
 
     <!-- Minimal Centered Controls (Play/Pause and Replay ONLY — No Sound, No Scrubber) -->
     <nav class="controls-bar mt-4 rounded-full px-4 py-2 flex items-center gap-2.5">
@@ -769,25 +886,46 @@
 
     <script>
         const TOTAL_SCENES = 5;
-        const SCENE_DURATION = 7000; // 7 seconds per scene
+        const SCENE_DURATION = 7500; // 7.5 seconds per scene
         let currentScene = 1;
         let isPlaying = true;
         let elapsed = 0;
         let lastTime = performance.now();
 
+        const SCENE_SUBTITLES = {
+            1: "Even on a quiet Christmas afternoon when you're not feeling your best...",
+            2: "...even with miles between us, you're the only thing on my mind.",
+            3: "If I can't bring you tea in person, I'm sending you all my warmth and love instead.",
+            4: "Close your eyes and feel me right there beside you, holding you close until you're better."
+        };
+
         const scenes = document.querySelectorAll('.scene');
         const playIcon = document.getElementById('play-icon');
         const playText = document.getElementById('play-text');
+        const mobileSubtitle = document.getElementById('mobile-subtitle');
+        const mobileNoteCard = document.getElementById('mobile-note-card');
 
         function updatePlayUI() {
             playIcon.textContent = isPlaying ? '⏸' : '▶';
             playText.textContent = isPlaying ? 'Pause' : 'Play';
         }
 
+        function updateMobileCaption(num) {
+            if (num === TOTAL_SCENES) {
+                mobileSubtitle.classList.add('hidden');
+                mobileNoteCard.classList.remove('hidden');
+            } else {
+                mobileNoteCard.classList.add('hidden');
+                mobileSubtitle.classList.remove('hidden');
+                mobileSubtitle.textContent = SCENE_SUBTITLES[num] || '';
+            }
+        }
+
         function goToScene(num, keepPlaying = true) {
             currentScene = Math.max(1, Math.min(TOTAL_SCENES, num));
             elapsed = 0;
             scenes.forEach(s => s.classList.toggle('active', Number(s.dataset.scene) === currentScene));
+            updateMobileCaption(currentScene);
 
             if (currentScene === TOTAL_SCENES) {
                 isPlaying = false; // Hold peacefully on Scene 5
